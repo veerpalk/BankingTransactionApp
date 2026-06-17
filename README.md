@@ -28,27 +28,139 @@ A simple Python program that simulates a bank account. You can deposit money, wi
 
 ## How to Run
 
-### Option 1 — Use a sample file (recommended for testing)
+### Step 1 — Open terminal and go to the project folder
 
-Open PowerShell in this folder and run:
+**PowerShell (Windows):**
+
+```powershell
+cd "c:\Users\Veerpal\Documents\My Web Sites\BankingTransactionApp"
+```
+
+**Command Prompt (Windows):**
+
+```cmd
+cd "c:\Users\Veerpal\Documents\My Web Sites\BankingTransactionApp"
+```
+
+### Step 2 — Check Python is installed
+
+```powershell
+python --version
+```
+
+You need **Python 3.6 or newer**. If `python` does not work, try:
+
+```powershell
+py main.py
+```
+
+---
+
+### Option 1 — Run with a sample file (easiest)
+
+Use the included test files to verify the app works.
+
+**Sample 0** (deposit → withdraw → view history):
 
 ```powershell
 Get-Content sample_input_0.txt | python main.py
 ```
 
-To hide log messages and show only program output:
+**Sample 1** (deposit → withdraw → invalid type error):
 
 ```powershell
-Get-Content sample_input_0.txt | python main.py 2>$null
+Get-Content sample_input_1.txt | python main.py
 ```
 
-### Option 2 — Type input yourself
+On **Command Prompt**, use:
+
+```cmd
+python main.py < sample_input_0.txt
+python main.py < sample_input_1.txt
+```
+
+---
+
+### Option 2 — Run interactively (type input yourself)
+
+Start the program:
 
 ```powershell
 python main.py
 ```
 
-Then type your transactions when prompted.
+The program waits for you to type input. Press **Enter** after each line.
+
+**Example — test invalid transaction type:**
+
+Type these lines one at a time:
+
+```
+1
+invalid_type
+```
+
+**Expected output:**
+
+```
+Error (400): Invalid transaction type 'invalid_type'. Accepted types: deposit, withdraw, view_transaction_history
+```
+
+**Example — full flow (deposit, withdraw, view history):**
+
+```
+3
+deposit
+500.0
+withdraw
+100.0
+view_transaction_history
+```
+
+**Expected output:**
+
+```
+Transaction successful!
+Updated account balance: 2000.0
+Transaction successful!
+Updated account balance: 1900.0
+Type: deposit, Amount: 500.0, Balance: 2000.0
+Type: withdraw, Amount: 100.0, Balance: 1900.0
+```
+
+---
+
+### Input rules when typing manually
+
+| Line | What to enter |
+|------|----------------|
+| 1 | Number of transactions (e.g. `3`) |
+| Next | Transaction type |
+| Next (only for `deposit` or `withdraw`) | Amount (e.g. `500.0`) |
+
+**Remember:**
+- `deposit` and `withdraw` need **2 lines** (type + amount)
+- `view_transaction_history` and invalid types like `invalid_type` need **1 line only** (no amount)
+
+---
+
+### Run from VS Code / Cursor
+
+1. Open the `BankingTransactionApp` folder in the editor
+2. Open `main.py`
+3. Click **Run** or press **F5**
+4. Use the **Terminal** panel at the bottom to type your input when the program starts
+
+---
+
+### Quick reference
+
+| What you want | Command |
+|---------------|---------|
+| Run interactively | `python main.py` |
+| Test sample 0 | `Get-Content sample_input_0.txt \| python main.py` |
+| Test sample 1 | `Get-Content sample_input_1.txt \| python main.py` |
+| If `python` fails | `py main.py` |
 
 ---
 
@@ -167,7 +279,7 @@ The app uses Python’s built-in `logging` module:
 - **WARNING** — Invalid type or failed withdrawal
 - **ERROR** — Transaction failed or bad input
 
-Logs go to the console (stderr). They do not affect the main output used for grading.
+Logs go to the console (stderr). By default, logging is set to **CRITICAL** so your main output stays clean when typing interactively. To see detailed logs during development, change the level in `main.py` from `logging.CRITICAL` to `logging.INFO`.
 
 ---
 
@@ -230,16 +342,4 @@ Error (400): Invalid transaction type 'invalid_type'. Accepted types: deposit, w
 
 ---
 
-## Quick Reference
 
-```
-python main.py                    → Run interactively
-Get-Content sample_input_0.txt | python main.py   → Run sample 0
-Get-Content sample_input_1.txt | python main.py   → Run sample 1
-```
-
----
-
-## Author Notes
-
-This project was built for a Python assignment on banking transactions with exception handling. Code is kept simple and easy to read, with comments only where needed.
