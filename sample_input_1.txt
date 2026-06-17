@@ -1,0 +1,6 @@
+3
+deposit
+500.0
+withdraw
+1000.0
+invalid_type
